@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#070b1b">
+  <title>Space Wars: Galactic Frontier</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- CrazyGames HTML5 SDK v3. Check the current integration guide before publishing. -->
+  <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="Space Wars game area"></canvas>
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="hud-chip">LEVEL <b id="level">1</b></div>
+        <div class="hud-chip">SCORE <b id="score">0</b></div>
+      </div>
+      <div class="hud-center">
+        <div class="health-label">HULL INTEGRITY</div>
+        <div class="health-track"><div id="health-fill"></div></div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-chip">BOSS <b id="boss-label">—</b></div>
+        <button id="pause-btn" class="small-btn" aria-label="Pause">Ⅱ</button>
+      </div>
+    </div>
+
+    <section id="menu" class="overlay">
+      <div class="panel">
+        <div class="eyebrow">GALACTIC DEFENCE INITIATIVE</div>
+        <h1>SPACE <span>WARS</span></h1>
+        <p class="subtitle">GALACTIC FRONTIER</p>
+        <p class="intro">Pilot your starfighter. Navigate asteroid fields. Outlast the guardian at the end of every sector.</p>
+        <button id="play-btn" class="primary-btn">START MISSION <span>▶</span></button>
+        <div class="menu-row">
+          <button id="how-btn" class="secondary-btn">HOW TO PLAY</button>
+          <button id="sound-btn" class="secondary-btn">SOUND: ON</button>
+        </div>
+        <div class="fineprint">5 SECTORS · 5 GUARDIANS · ENDLESS STARS</div>
+      </div>
+    </section>
+
+    <section id="tutorial" class="overlay hidden">
+      <div class="panel compact">
+        <div class="eyebrow">FLIGHT SCHOOL</div>
+        <h2>HOW TO PLAY</h2>
+        <div class="instruction-grid">
+          <div><kbd>W A S D</kbd><span>Move your ship</span></div>
+          <div><kbd>← ↑ ↓ →</kbd><span>Alternate movement</span></div>
+          <div><kbd>SPACE</kbd><span>Fire energy pulses</span></div>
+          <div><kbd>P</kbd><span>Pause mission</span></div>
+        </div>
+        <p class="intro">On touchscreens, drag anywhere to steer and tap FIRE to launch energy pulses. Avoid asteroids and enemy craft. Clear the sector to summon its guardian.</p>
+        <button id="tutorial-back" class="primary-btn">GOT IT</button>
+      </div>
+    </section>
+
+    <section id="pause" class="overlay hidden">
+      <div class="panel compact">
+        <div class="eyebrow">MISSION SUSPENDED</div><h2>PAUSED</h2>
+        <button id="resume-btn" class="primary-btn">RESUME</button>
+        <button id="restart-btn" class="secondary-btn wide">RESTART MISSION</button>
+        <button id="menu-btn" class="secondary-btn wide">MAIN MENU</button>
+      </div>
+    </section>
+
+    <section id="result" class="overlay hidden">
+      <div class="panel compact">
+        <div class="eyebrow" id="result-eyebrow">MISSION REPORT</div>
+        <h2 id="result-title">SECTOR CLEARED</h2>
+        <p class="intro" id="result-text">The guardian has been neutralized.</p>
+        <div class="result-score">SCORE <b id="final-score">0</b></div>
+        <button id="next-btn" class="primary-btn">NEXT SECTOR ▶</button>
+        <button id="retry-btn" class="secondary-btn wide">RETRY SECTOR</button>
+      </div>
+    </section>
+
+    <div id="touch-controls" class="hidden">
+      <div class="touch-hint">DRAG TO STEER</div>
+      <button id="fire-btn">FIRE</button>
+    </div>
+    <div id="toast" class="toast hidden"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
